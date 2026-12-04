@@ -6,6 +6,10 @@ The image itself is pre-rendered and shipped in this repository as
 news_20261204.png (1024x1024 PNG). This program only copies it,
 byte for byte, to /output/entry.png so the run is fully deterministic:
 no network, no randomness, no model calls, standard library only.
+
+这张图汇总了 2026 年 12 月 4 日的世界新闻，头条是委内瑞拉反对派领袖
+冈萨雷斯回国；其他要闻包括萨罗夫核基地爆炸、加沙部署 500 名国际部队、
+霍尔木兹海峡 LNG 运输船遇袭、俄罗斯召见英法大使、特朗普签署许可改革。
 """
 
 import os
@@ -47,7 +51,10 @@ def main():
             target = os.path.join(target_dir, "entry.png")
             shutil.copyfile(source, target)
             if os.path.getsize(target) != expected_bytes:
-                raise IOError("copied file size mismatch: %s" % target)
+                raise IOError(
+                    "copied file size mismatch: %s (expected %d bytes, got %d)"
+                    % (target, expected_bytes, os.path.getsize(target))
+                )
             print("wrote %s (%d bytes)" % (target, expected_bytes))
             return 0
         except OSError as error:
